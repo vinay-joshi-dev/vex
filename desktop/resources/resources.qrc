@@ -1,0 +1,13 @@
+<RCC>
+  <qresource prefix="/chronovault">
+    <file>styles/dark_graphite.qss</file>
+    <file>icons/overview.svg</file>
+    <file>icons/sources.svg</file>
+    <file>icons/explorer.svg</file>
+    <file>icons/timeline.svg</file>
+    <file>icons/storage.svg</file>
+    <file>icons/integrity.svg</file>
+    <file>icons/restore.svg</file>
+    <file>icons/settings.svg</file>
+  </qresource>
+</RCC>

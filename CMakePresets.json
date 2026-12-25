@@ -1,0 +1,117 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-mingw-core",
+      "displayName": "Windows MinGW Core (Debug)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-mingw-core",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CHRONOVAULT_BUILD_TESTS": "ON",
+        "CHRONOVAULT_BUILD_BENCHMARKS": "OFF",
+        "CHRONOVAULT_BUILD_DESKTOP": "OFF"
+      }
+    },
+    {
+      "name": "windows-mingw-release",
+      "displayName": "Windows MinGW Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-mingw-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CHRONOVAULT_BUILD_TESTS": "ON",
+        "CHRONOVAULT_BUILD_BENCHMARKS": "ON",
+        "CHRONOVAULT_BUILD_DESKTOP": "OFF"
+      }
+    },
+    {
+      "name": "windows-mingw-desktop",
+      "displayName": "Windows MinGW Desktop (Qt 6.8.3)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-mingw-desktop",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "D:/Qt/Tools/mingw1310_64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "D:/Qt/Tools/mingw1310_64/bin/g++.exe",
+        "CMAKE_PREFIX_PATH": "D:/Qt/6.8.3/mingw_64",
+        "CHRONOVAULT_BUILD_TESTS": "ON",
+        "CHRONOVAULT_BUILD_BENCHMARKS": "ON",
+        "CHRONOVAULT_BUILD_DESKTOP": "ON"
+      }
+    },
+    {
+      "name": "linux-debug",
+      "displayName": "Linux Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CHRONOVAULT_BUILD_TESTS": "ON",
+        "CHRONOVAULT_BUILD_DESKTOP": "ON"
+      }
+    },
+    {
+      "name": "linux-asan-ubsan",
+      "displayName": "Linux ASan + UBSan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-asan-ubsan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CHRONOVAULT_ENABLE_ASAN": "ON",
+        "CHRONOVAULT_ENABLE_UBSAN": "ON",
+        "CHRONOVAULT_BUILD_TESTS": "ON",
+        "CHRONOVAULT_BUILD_DESKTOP": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-mingw-core",
+      "configurePreset": "windows-mingw-core"
+    },
+    {
+      "name": "windows-mingw-release",
+      "configurePreset": "windows-mingw-release"
+    },
+    {
+      "name": "windows-mingw-desktop",
+      "configurePreset": "windows-mingw-desktop"
+    },
+    {
+      "name": "linux-debug",
+      "configurePreset": "linux-debug"
+    },
+    {
+      "name": "linux-asan-ubsan",
+      "configurePreset": "linux-asan-ubsan"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-mingw-core",
+      "configurePreset": "windows-mingw-core",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-mingw-release",
+      "configurePreset": "windows-mingw-release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-mingw-desktop",
+      "configurePreset": "windows-mingw-desktop",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "linux-asan-ubsan",
+      "configurePreset": "linux-asan-ubsan",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

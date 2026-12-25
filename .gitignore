@@ -1,0 +1,14 @@
+build/
+out/
+cmake-build-*/
+.cache/
+.vscode/
+.vs/
+*.user
+*.suo
+*.log
+*.tmp
+*.swp
+_deps/
+Testing/
+.chronovault-test-*/
