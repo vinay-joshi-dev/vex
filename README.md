@@ -1,5 +1,8 @@
 # ChronoVault
 
+<img width="1366" height="840" alt="chronovault_preview" src="https://github.com/user-attachments/assets/20b22303-0fa1-4512-a127-376fadfede1b" />
+
+
 **ChronoVault** is a local-first, content-addressed, versioned backup and snapshot storage engine written in modern **C++23**. It combines FastCDC content-defined chunking, BLAKE3 cryptographic hashing, Zstandard compression, optional libsodium authenticated encryption, Merkle-tree integrity verification, SQLite WAL transactional metadata, and crash-safe operation journaling — exposed through both a deterministic CLI (`chronovault`) and a native Qt 6 Widgets desktop engineering workbench.
 
 Everything runs **100% locally** with zero cloud accounts, subscriptions, or external services.
